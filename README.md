@@ -1,5 +1,7 @@
 # DigitSpace Cookbook
 
+![One DigitSpace key connects Python, TypeScript, curl, coding tools and MCP agents to GPT, Claude, Gemini, Grok, DeepSeek, Mistral, Qwen, Kimi and more](assets/banner.svg)
+
 Short, working examples for the [DigitSpace](https://digitspace.ai) API: one
 key for GPT, Claude, Gemini, Grok, DeepSeek, Mistral, Qwen and many more
 models, with automatic failover between providers.
