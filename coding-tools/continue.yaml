@@ -1,0 +1,12 @@
+models:
+  - name: DigitSpace auto
+    provider: openai
+    model: auto
+    apiBase: https://api.digitspace.ai/v1
+    apiKey: ${{ secrets.DIGITSPACE_API_KEY }}
+    roles: [chat, edit, apply]
+  - name: DigitSpace Claude Sonnet
+    provider: openai
+    model: claude-sonnet-5-5
+    apiBase: https://api.digitspace.ai/v1
+    apiKey: ${{ secrets.DIGITSPACE_API_KEY }}

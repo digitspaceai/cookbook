@@ -1,0 +1,59 @@
+name: check
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 2 * * 1" # Mondays: catch API changes
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r python/requirements.txt ruff
+      - run: ruff check python
+      - run: python -m py_compile python/*.py
+      - name: List models (no key needed)
+        run: python python/12_list_models.py claude
+
+  typescript:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: typescript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npx tsc --noEmit
+      - run: npx tsx src/06-list-models.ts gpt
+
+  live:
+    # Runs the paid examples only where a key is set (the main repo, not forks).
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      DIGITSPACE_API_KEY: ${{ secrets.DIGITSPACE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r python/requirements.txt
+      - name: Run the examples
+        if: env.DIGITSPACE_API_KEY != ''
+        working-directory: python
+        run: |
+          for f in 01_first_request.py 02_streaming.py 03_auto_quality.py 04_fallback_models.py \
+                   05_tool_calling.py 06_structured_output.py 10_anthropic_sdk.py 11_responses_api.py; do
+            echo "::group::$f"; python "$f"; echo "::endgroup::"
+          done

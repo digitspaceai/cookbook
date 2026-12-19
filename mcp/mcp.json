@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "digitspace": {
+      "url": "https://api.digitspace.ai/mcp",
+      "headers": { "Authorization": "Bearer YOUR_DIGITSPACE_KEY" }
+    }
+  }
+}

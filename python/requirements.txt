@@ -1,0 +1,3 @@
+openai>=1.66
+anthropic>=0.49
+httpx>=0.27

@@ -1,0 +1,8 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.digitspace.ai",
+    "ANTHROPIC_AUTH_TOKEN": "your-digitspace-key",
+    "ANTHROPIC_MODEL": "auto",
+    "ANTHROPIC_SMALL_FAST_MODEL": "auto:economy"
+  }
+}
