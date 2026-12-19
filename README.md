@@ -9,6 +9,8 @@ models, with automatic failover between providers.
 DigitSpace speaks the OpenAI and Anthropic formats, so you keep the SDKs you
 already use and change two lines: the key and the base URL.
 
+The walkthrough is on our blog: [One key, many models: the DigitSpace cookbook](https://digitspace.ai/blog/digitspace-cookbook).
+
 ```python
 from openai import OpenAI
 
@@ -96,6 +98,7 @@ dashboard and choose **Roll secret**: the old secret stops working at once.
 - Docs: https://digitspace.ai/docs
 - Models and prices: https://digitspace.ai/models
 - Pricing: https://digitspace.ai/pricing
+- Blog: https://digitspace.ai/blog
 - Questions: hello@digitspace.ai or a GitHub issue
 
 ## License
